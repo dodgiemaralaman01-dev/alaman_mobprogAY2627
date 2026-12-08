@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'custom_text.dart';
-import 'post_action_button.dart';
+import 'custom_button.dart';
 
 class NewsFeedCard extends StatelessWidget {
   final String userName;
@@ -24,9 +24,9 @@ class NewsFeedCard extends StatelessWidget {
     required this.date,
   });
 
-  Widget _buildAvatar({required double radius}) {
-    final imageAsset = profileImageAsset;
-    if (imageAsset == null) {
+  Widget _buildAvatar({required double radius, String? imagePath}) {
+    final imageSource = (imagePath ?? profileImageAsset)?.trim();
+    if (imageSource == null || imageSource.isEmpty) {
       return CircleAvatar(
         radius: radius,
         backgroundColor: FB_PLACEHOLDER,
@@ -34,24 +34,37 @@ class NewsFeedCard extends StatelessWidget {
       );
     }
 
+    final normalizedSource = imageSource.toLowerCase();
+    final isNetworkImage =
+        normalizedSource.startsWith('http://') ||
+        normalizedSource.startsWith('https://');
     return CircleAvatar(
       radius: radius,
       backgroundColor: FB_PLACEHOLDER,
       child: ClipOval(
-        child: Image.asset(
-          imageAsset,
-          width: radius * 2,
-          height: radius * 2,
-          fit: BoxFit.cover,
-          errorBuilder: (context, error, stackTrace) =>
-              const Icon(Icons.person, color: FB_PRIMARY),
-        ),
+        child: isNetworkImage
+            ? Image.network(
+                imageSource,
+                width: radius * 2,
+                height: radius * 2,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) =>
+                    const Icon(Icons.person, color: FB_PRIMARY),
+              )
+            : Image.asset(
+                imageSource,
+                width: radius * 2,
+                height: radius * 2,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) =>
+                    const Icon(Icons.person, color: FB_PRIMARY),
+              ),
       ),
     );
   }
 
   Widget _buildPostImage() {
-    final imageAsset = postImageAsset;
+    final imageSource = postImageAsset?.trim();
     final placeholder = ColoredBox(
       color: FB_PLACEHOLDER,
       child: SizedBox(
@@ -67,20 +80,31 @@ class NewsFeedCard extends StatelessWidget {
       ),
     );
 
-    if (imageAsset == null) {
+    if (imageSource == null || imageSource.isEmpty) {
       return placeholder;
     }
+
+    final normalizedSource = imageSource.toLowerCase();
+    final isNetworkImage =
+        normalizedSource.startsWith('http://') ||
+        normalizedSource.startsWith('https://');
 
     return ClipRRect(
       borderRadius: BorderRadius.circular(ScreenUtil().setSp(4)),
       child: SizedBox(
         width: double.infinity,
         height: ScreenUtil().setHeight(220),
-        child: Image.asset(
-          imageAsset,
-          fit: BoxFit.cover,
-          errorBuilder: (context, error, stackTrace) => placeholder,
-        ),
+        child: isNetworkImage
+            ? Image.network(
+                imageSource,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) => placeholder,
+              )
+            : Image.asset(
+                imageSource,
+                fit: BoxFit.cover,
+                errorBuilder: (context, error, stackTrace) => placeholder,
+              ),
       ),
     );
   }
@@ -172,7 +196,10 @@ class NewsFeedCard extends StatelessWidget {
 
             Row(
               children: [
-                _buildAvatar(radius: ScreenUtil().setWidth(16)),
+                _buildAvatar(
+                  radius: ScreenUtil().setWidth(16),
+                  imagePath: 'assets/images/Dodgie Mar Alaman Profile.jpg',
+                ),
                 SizedBox(width: ScreenUtil().setWidth(10)),
                 Expanded(
                   child: Container(
@@ -208,6 +235,38 @@ class NewsFeedCard extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+class PostCard extends StatelessWidget {
+  final String userName;
+  final String postContent;
+  final int numOfLikes;
+  final String date;
+  final String? profileImageUrl;
+  final String? imageUrl;
+
+  const PostCard({
+    super.key,
+    required this.userName,
+    required this.postContent,
+    this.numOfLikes = 0,
+    required this.date,
+    this.profileImageUrl,
+    this.imageUrl,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return NewsFeedCard(
+      userName: userName,
+      postContent: postContent,
+      numOfLikes: numOfLikes,
+      date: date,
+      hasImage: imageUrl != null,
+      profileImageAsset: profileImageUrl,
+      postImageAsset: imageUrl,
     );
   }
 }

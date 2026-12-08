@@ -33,9 +33,9 @@ Through this implementation, I learned how to use conditional rendering in Flutt
 
 # Lab Activity 2A: List Widgets
 
-# Laboratory Discussion
+## Discussion
 
-I built the posts and notifications from structured lists so each item’s content can be managed separately from its layout. The newsfeed uses a post list rendered with `ListView.builder`. Each post has its own author, text, like count, date, and image setting. This makes it straightforward to add posts without repeating the card layout. Notifications are also stored as a list and displayed with `ListView.separated`, which keeps their layout consistent and adds separators automatically.
+I built the posts and notifications from structured lists so each item’s content can be managed separately from its layout. The newsfeed uses a post list rendered with ListView.builder. Each post has its own author, text, like count, date, and image setting. This makes it straightforward to add posts without repeating the card layout. Notifications are also stored as a list and displayed with ListView.separated, which keeps their layout consistent and adds separators automatically.
 
 I completed the enhancements by making the AppBar title follow the selected page, adding a Profile item and screen to the bottom navigation, renaming the app to **Den Den Mushi Book**, and applying an ocean-blue, pirate-red, straw-hat-gold, and parchment color palette.
 
@@ -46,3 +46,19 @@ I completed the enhancements by making the AppBar title follow the selected page
 - **Showing profiles and post images:** The code referenced `.png` files, but most of the provided assets were `.jpg`. I updated the paths to match the actual filenames and corrected the Nico Robin profile filename mismatch.
 
 - **Finding where to change the app name:** The name appears in several places, including the Flutter app title, the in-app AppBar, and platform-specific display settings. I updated the visible names while leaving technical package identifiers unchanged.
+
+
+# Lab Activity 3A: Layout Widgets
+
+## Discussion
+
+In this laboratory activity, I learned how to integrate reusable Flutter widgets into different screens. Instead of rebuilding the same interface from scratch, I could reuse a widget and place it where it was needed. For example, I used the existing newsfeed_card as a starting point for displaying posts on the wall and profile screens. Reusing widgets helped keep the design consistent and made the code easier to maintain. However, the widget needed to fit the needs of each screen, so I had to understand its structure and how its content was arranged before adapting it.
+
+The first problem I encountered was that some photos did not appear in the application. At first, I thought there might be an issue with the image code or the way the images were displayed. After checking the situation, I found that the problem was related to the internet connection. This taught me that image-loading problems are not always caused by incorrect code; they can also depend on network availability. I learned to check the connection and distinguish between a network issue and a problem in the application itself.
+
+Another challenge was reusing the newsfeed_card widget to recreate wall posts and profile posts. Although the existing card provided a useful foundation, adapting it to another screen was not as simple as copying and pasting it. I needed to understand how the widget was composed and how its content could be used in a different context. This helped me recognize the value of designing widgets so they can be reused while still allowing each screen to display the information it needs.
+
+I also encountered an issue with scrolling on the profile page. When I scrolled while viewing any of the tabs, the page seemed to continue downward without reaching a clear end. I reviewed how the page and its tab content were arranged, paying attention to the scrollable areas and how they interacted. This helped me understand that scroll behavior depends not only on the amount of content, but also on how scrollable widgets are organized within a screen.
+
+Overall, this activity gave me practical experience integrating widgets across screens and troubleshooting common interface problems. I learned to check network connectivity when images fail to load, examine a widget’s structure before adapting it, and review the layout when scrolling behaves unexpectedly. These challenges helped me become more confident in building Flutter interfaces from reusable components.
+

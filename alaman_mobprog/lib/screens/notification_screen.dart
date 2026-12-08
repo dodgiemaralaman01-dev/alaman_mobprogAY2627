@@ -1,4 +1,4 @@
-import '../widgets/notification.dart' as notif;
+import '../widgets/custom_info.dart' as notif;
 import 'package:flutter/material.dart';
 
 class NotificationScreen extends StatefulWidget {
@@ -12,12 +12,12 @@ class _NotificationScreenState extends State<NotificationScreen> {
   static const _notifications = <Map<String, String>>[
     {
       'name': 'Dodgie Mar Alaman',
-      'post': 'Campus Life',
+      'post': 'Exploring Flutter network images and custom widgets!',
       'description': 'Liked your post.',
     },
     {
       'name': 'Mar Alaman',
-      'post': 'Holiday at ICpEP-NCR',
+      'post': 'Testing local asset image in a profile post.',
       'description': 'Commented on your photo.',
     },
     {
