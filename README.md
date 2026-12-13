@@ -62,3 +62,17 @@ I also encountered an issue with scrolling on the profile page. When I scrolled 
 
 Overall, this activity gave me practical experience integrating widgets across screens and troubleshooting common interface problems. I learned to check network connectivity when images fail to load, examine a widget’s structure before adapting it, and review the layout when scrolling behaves unexpectedly. These challenges helped me become more confident in building Flutter interfaces from reusable components.
 
+
+# Lab Activity 4A: Interactive Widgets
+
+## Discussion
+
+In this activity, I learned that Flutter provides different ways to move between screens. In my app, I used named routes in MaterialApp for the Home and News Feed screens. This let me give each screen a route name and navigate to it using that name. For the Detail screen, I used Navigator.push with MaterialPageRoute. This approach was useful because I could open the screen directly and pass the selected post’s information at the same time.
+
+I also learned how constructors help me send information to another screen. My DetailScreen uses an unnamed (default) constructor with named parameters, such as the user’s name, post text, and number of likes. When I create the screen, I provide those values, and the Detail screen can access them through its widget properties. I learned that named parameters are not the same as a named constructor: named parameters describe how I pass values, while a named constructor has its own name in Dart.
+
+For the enhancements, I made the post cards and notifications clickable so they open the Detail screen with the correct post information. I also updated the notification profile image to show a person icon when an image is unavailable. On the Detail screen, tapping the Like button updates the displayed count using setState.
+
+In the difficulties that I have encountered, at first, I had difficulty making the notifications clickable and passing the correct post information to the Detail screen. I had a similar challenge with the post cards. I worked through this by adding tap handling and using MaterialPageRoute to open the Detail screen with the selected post’s values.
+
+I also found it challenging to make the like count increase when the button was tapped. I needed to store the count in the screen’s state and update it with setState, so Flutter would refresh the displayed number. These challenges helped me better understand navigation, passing data between screens, and updating a screen when its state changes.

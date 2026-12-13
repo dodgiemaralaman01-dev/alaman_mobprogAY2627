@@ -247,7 +247,7 @@ Widget _about() {
   return ListView(
     key: const PageStorageKey('profile-about'),
     children: [
-      CustomInformation(
+      ProfileInformation(
         name: 'About me',
         post:
             'My hobbies include full-stack development for mobile and web, '
@@ -258,19 +258,19 @@ Widget _about() {
         description: '',
         icon: Icon(Icons.person_outline, size: ScreenUtil().setSp(35)),
       ),
-      CustomInformation(
+      ProfileInformation(
         name: 'Education',
         post: 'Currently a 3rd Year BSIT MWA student',
         description: 'National University - Manila',
         icon: Icon(Icons.school_outlined, size: ScreenUtil().setSp(35)),
       ),
-      CustomInformation(
+      ProfileInformation(
         name: 'Lives in',
         post: 'Sitio Malapapaya, Sampaloc, Tanay, Rizal',
         description: '',
         icon: Icon(Icons.location_on_outlined, size: ScreenUtil().setSp(35)),
       ),
-      CustomInformation(
+      ProfileInformation(
         name: 'Relationship status',
         post: 'Single',
         description: '',

@@ -125,12 +125,15 @@ class _NotificationScreenState extends State<NotificationScreen> {
           post: notification['post']!,
           description: notification['description']!,
           profileImageAsset: _profileImageAsset(name),
+          imageUrl: _postImageAsset(name),
+          date: 'October 11, 2026',
+          numOfLikes: 2000,
         );
       },
     );
   }
 
-  String? _profileImageAsset(String name) {
+  String _profileImageAsset(String name) {
     if (name == 'Dodgie Mar Alaman') {
       return 'assets/images/Dodgie Mar Alaman Profile.jpg';
     }
@@ -141,5 +144,24 @@ class _NotificationScreenState extends State<NotificationScreen> {
         .replaceAllMapped(RegExp(r'[^A-Za-z0-9]+'), (match) => '_')
         .replaceAll(RegExp(r'^_|_$'), '');
     return 'assets/images/Profile_$slug.jpg';
+  }
+
+  String _postImageAsset(String name) {
+    const postAssets = <String, String>{
+      'Dodgie Mar Alaman': 'assets/images/Dodgie Mar Alaman 1st Post.jpg',
+      'Mar Alaman': 'assets/images/Dodgie Mar Alaman 2nd Post.jpg',
+      'Monkey D. Luffy': 'assets/images/Post_Monkey_D_Luffy.jpg',
+      'Roronoa Zoro': 'assets/images/Post_Roronoa_Zoro.jpg',
+      'Vinsmoke Sanji': 'assets/images/Post_Vinsmoke_Sanji.jpg',
+      'Tony Tony Chopper': 'assets/images/Post_Tony_Tony_Chopper.jpg',
+      'Nico Robin': 'assets/images/Post_Nico_Robin.jpg',
+      'Portgas D. Ace': 'assets/images/Post_Portgas_D_Ace.jpg',
+      'Trafalgar D. Water Law': 'assets/images/Post_Trafalgar_D_Water_Law.jpg',
+      'Edward Newgate': 'assets/images/Post_Edward_Newgate.jpg',
+      'Charlotte Linlin': 'assets/images/Post_Charlotte_Linlin.jpg',
+      'Gol D. Roger': 'assets/images/Post_Gol_D_Roger.jpg',
+    };
+
+    return postAssets[name] ?? _profileImageAsset(name);
   }
 }

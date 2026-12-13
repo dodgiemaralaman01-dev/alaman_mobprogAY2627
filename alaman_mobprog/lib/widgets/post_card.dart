@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
+import '../screens/detail_screen.dart';
 import 'custom_text.dart';
 import 'custom_button.dart';
 
@@ -12,6 +13,7 @@ class NewsFeedCard extends StatelessWidget {
   final bool hasImage;
   final String? profileImageAsset;
   final String? postImageAsset;
+  final VoidCallback? onTap;
 
   const NewsFeedCard({
     super.key,
@@ -22,6 +24,7 @@ class NewsFeedCard extends StatelessWidget {
     this.profileImageAsset,
     this.postImageAsset,
     required this.date,
+    this.onTap,
   });
 
   Widget _buildAvatar({required double radius, String? imagePath}) {
@@ -111,128 +114,152 @@ class NewsFeedCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    void openDetail() {
+      if (onTap != null) {
+        onTap!();
+        return;
+      }
+
+      Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => DetailScreen(
+            userName: userName,
+            postContent: postContent,
+            numOfLikes: numOfLikes,
+            date: date,
+            imageUrl: postImageAsset ?? '',
+            profileImageUrl: profileImageAsset ?? '',
+          ),
+        ),
+      );
+    }
+
     return Card(
       margin: EdgeInsets.all(ScreenUtil().setSp(10)),
       color: FB_SURFACE,
-      child: Padding(
-        padding: EdgeInsets.all(ScreenUtil().setSp(10)),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                _buildAvatar(radius: ScreenUtil().setWidth(20)),
-                SizedBox(width: ScreenUtil().setWidth(10)),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    CustomText(
-                      text: userName,
-                      fontSize: ScreenUtil().setSp(15),
-                      color: FB_DARK_PRIMARY,
-                      fontWeight: FontWeight.bold,
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        CustomText(
-                          text: date,
-                          fontSize: ScreenUtil().setSp(12),
-                          color: FB_MUTED,
-                        ),
-                        SizedBox(width: ScreenUtil().setWidth(3)),
-                        Icon(
-                          Icons.public,
-                          color: FB_MUTED,
-                          size: ScreenUtil().setSp(15),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-                Spacer(),
-                Icon(Icons.more_horiz),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: openDetail,
+        child: Padding(
+          padding: EdgeInsets.all(ScreenUtil().setSp(10)),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  _buildAvatar(radius: ScreenUtil().setWidth(20)),
+                  SizedBox(width: ScreenUtil().setWidth(10)),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CustomText(
+                        text: userName,
+                        fontSize: ScreenUtil().setSp(15),
+                        color: FB_DARK_PRIMARY,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          CustomText(
+                            text: date,
+                            fontSize: ScreenUtil().setSp(12),
+                            color: FB_MUTED,
+                          ),
+                          SizedBox(width: ScreenUtil().setWidth(3)),
+                          Icon(
+                            Icons.public,
+                            color: FB_MUTED,
+                            size: ScreenUtil().setSp(15),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                  Spacer(),
+                  Icon(Icons.more_horiz),
+                ],
+              ),
+
+              SizedBox(height: ScreenUtil().setHeight(5)),
+
+              // Post Content
+              CustomText(
+                text: postContent,
+                fontSize: ScreenUtil().setSp(12),
+                color: FB_DARK_PRIMARY,
+              ),
+
+              SizedBox(height: ScreenUtil().setHeight(5)),
+
+              if (hasImage) ...[
+                SizedBox(height: ScreenUtil().setHeight(8)),
+                _buildPostImage(),
               ],
-            ),
 
-            SizedBox(height: ScreenUtil().setHeight(5)),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  PostActionButton(
+                    icon: Icons.thumb_up_outlined,
+                    label: '$numOfLikes',
+                    onPressed: () {},
+                  ),
+                  PostActionButton(
+                    icon: Icons.mode_comment_outlined,
+                    label: 'Comment',
+                    onPressed: () {},
+                  ),
+                  PostActionButton(
+                    icon: Icons.redo,
+                    label: 'Share',
+                    onPressed: () {},
+                  ),
+                ],
+              ),
 
-            // Post Content
-            CustomText(
-              text: postContent,
-              fontSize: ScreenUtil().setSp(12),
-              color: FB_DARK_PRIMARY,
-            ),
-
-            SizedBox(height: ScreenUtil().setHeight(5)),
-
-            if (hasImage) ...[
-              SizedBox(height: ScreenUtil().setHeight(8)),
-              _buildPostImage(),
-            ],
-
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                PostActionButton(
-                  icon: Icons.thumb_up_outlined,
-                  label: '$numOfLikes',
-                  onPressed: () {},
-                ),
-                PostActionButton(
-                  icon: Icons.mode_comment_outlined,
-                  label: 'Comment',
-                  onPressed: () {},
-                ),
-                PostActionButton(
-                  icon: Icons.redo,
-                  label: 'Share',
-                  onPressed: () {},
-                ),
-              ],
-            ),
-
-            Row(
-              children: [
-                _buildAvatar(
-                  radius: ScreenUtil().setWidth(16),
-                  imagePath: 'assets/images/Dodgie Mar Alaman Profile.jpg',
-                ),
-                SizedBox(width: ScreenUtil().setWidth(10)),
-                Expanded(
-                  child: Container(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: ScreenUtil().setSp(10),
-                    ),
-                    alignment: Alignment.centerLeft,
-                    height: ScreenUtil().setHeight(32),
-                    decoration: BoxDecoration(
-                      color: FB_TEXT_COLOR_WHITE,
-                      borderRadius: BorderRadius.all(
-                        Radius.circular(ScreenUtil().setSp(16)),
+              Row(
+                children: [
+                  _buildAvatar(
+                    radius: ScreenUtil().setWidth(16),
+                    imagePath: 'assets/images/Dodgie Mar Alaman Profile.jpg',
+                  ),
+                  SizedBox(width: ScreenUtil().setWidth(10)),
+                  Expanded(
+                    child: Container(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: ScreenUtil().setSp(10),
+                      ),
+                      alignment: Alignment.centerLeft,
+                      height: ScreenUtil().setHeight(32),
+                      decoration: BoxDecoration(
+                        color: FB_TEXT_COLOR_WHITE,
+                        borderRadius: BorderRadius.all(
+                          Radius.circular(ScreenUtil().setSp(16)),
+                        ),
+                      ),
+                      child: CustomText(
+                        text: 'Write a comment...',
+                        fontSize: ScreenUtil().setSp(11),
+                        color: FB_MUTED,
                       ),
                     ),
-                    child: CustomText(
-                      text: 'Write a comment...',
-                      fontSize: ScreenUtil().setSp(11),
-                      color: FB_MUTED,
-                    ),
                   ),
-                ),
-              ],
-            ),
+                ],
+              ),
 
-            SizedBox(height: ScreenUtil().setHeight(10)),
+              SizedBox(height: ScreenUtil().setHeight(10)),
 
-            CustomText(
-              text: 'View comments',
-              fontSize: ScreenUtil().setSp(12),
-              fontWeight: FontWeight.bold,
-              color: FB_DARK_PRIMARY,
-            ),
-          ],
+              CustomText(
+                text: 'View comments',
+                fontSize: ScreenUtil().setSp(12),
+                fontWeight: FontWeight.bold,
+                color: FB_DARK_PRIMARY,
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -246,6 +273,7 @@ class PostCard extends StatelessWidget {
   final String date;
   final String? profileImageUrl;
   final String? imageUrl;
+  final VoidCallback? onTap;
 
   const PostCard({
     super.key,
@@ -255,6 +283,7 @@ class PostCard extends StatelessWidget {
     required this.date,
     this.profileImageUrl,
     this.imageUrl,
+    this.onTap,
   });
 
   @override
@@ -267,6 +296,7 @@ class PostCard extends StatelessWidget {
       hasImage: imageUrl != null,
       profileImageAsset: profileImageUrl,
       postImageAsset: imageUrl,
+      onTap: onTap,
     );
   }
 }
